@@ -13,6 +13,7 @@ return [
     'save' => 'Išsaugoti',
     'update' => 'Atnaujinti',
     'cancel' => 'Atšaukti',
+    'back' => 'Atgal',
     'title' => 'Pavadinimas',
     'description' => 'Aprašymas',
     'date' => 'Data',

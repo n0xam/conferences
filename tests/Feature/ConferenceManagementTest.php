@@ -20,6 +20,8 @@ it('shows conference information to guests without administration actions', func
 
     $this->get(route('conferences.show', $conference))
         ->assertSee('Viešas renginys.')
+        ->assertSee(__('app.back'))
+        ->assertDontSee(__('app.cancel'))
         ->assertDontSee(__('app.edit'));
 });
 

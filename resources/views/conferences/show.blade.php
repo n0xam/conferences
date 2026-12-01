@@ -10,7 +10,7 @@
         <h2 class="h5">{{ __('app.description') }}</h2>
         <p>{{ $conference->description }}</p>
 
-        <a class="btn" href="{{ route('conferences.index') }}">{{ __('app.cancel') }}</a>
+        <a class="btn" href="{{ route('conferences.index') }}">{{ __('app.back') }}</a>
         @auth
             <a class="btn btn-primary" href="{{ route('conferences.edit', $conference) }}">{{ __('app.edit') }}</a>
         @endauth
