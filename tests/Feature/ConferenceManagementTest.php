@@ -34,6 +34,23 @@ it('shows conference administration actions to authenticated users', function ()
         ->assertSee(route('conferences.edit', $conference));
 });
 
+it('shows create and edit forms to authenticated users', function () {
+    $conference = Conference::factory()->create([
+        'title' => 'Redaguojamas renginys',
+    ]);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('conferences.create'))
+        ->assertOk()
+        ->assertSee(__('app.add_conference'))
+        ->assertSee('name="title"', false);
+
+    $this->get(route('conferences.edit', $conference))
+        ->assertOk()
+        ->assertSee(__('app.edit_conference'))
+        ->assertSee('value="Redaguojamas renginys"', false);
+});
+
 it('redirects guests away from conference administration actions', function () {
     $conference = Conference::factory()->create();
 
